@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import logo from "../../assets/ambiental2.png";
+import "../../css/auth.css";
 import { register } from "../../api/api";
 
 type Role = "" | "ciudadano" | "funcionario" | "conductor";
@@ -9,6 +10,7 @@ export default function Register() {
   const navigate = useNavigate();
 
   const [role, setRole] = useState<Role>("");
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [form, setForm] = useState<Record<string, string>>({
     nombre: "",
     apellido: "",
@@ -36,6 +38,10 @@ export default function Register() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!acceptedTerms) {
+      setError("Debes aceptar los Términos y Condiciones para registrarte.");
+      return;
+    }
 
     setError("");
     setMessage("");
@@ -189,12 +195,32 @@ export default function Register() {
               />
             </div>
           )}
+          <div className="terms-acceptance">
+            <label className="terms-checkbox">
+              <input
+                type="checkbox"
+                checked={acceptedTerms}
+                onChange={(e) => setAcceptedTerms(e.target.checked)}
+              />
+
+              <span>
+                He leído y acepto los{" "}
+                <Link to="/terms" target="_blank" rel="noopener noreferrer">
+                  Términos y Condiciones
+                </Link>
+                .
+              </span>
+            </label>
+          </div>
 
           {error && <div className="error-message">{error}</div>}
 
           {message && <div className="success-message">{message}</div>}
 
-          <button type="submit" disabled={loading}>
+          <button
+            type="submit"
+            disabled={loading || !acceptedTerms}
+          >
             {loading ? "REGISTRANDO..." : "CREAR CUENTA"}
           </button>
 

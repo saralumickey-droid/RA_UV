@@ -1,0 +1,269 @@
+
+/* =====================================================
+   RASTREO AMBIENTAL - TÉRMINOS Y CONDICIONES
+   ===================================================== */
+
+.terms-page {
+  min-height: 100vh;
+  padding: 45px 20px 70px;
+  box-sizing: border-box;
+  color: #f4f7f2;
+  background:
+    radial-gradient(
+      circle at 10% 5%,
+      rgba(55, 111, 47, 0.18),
+      transparent 30%
+    ),
+    #061b12;
+  font-family: "Manrope", sans-serif;
+}
+
+.terms-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ENCABEZADO */
+
+.terms-header {
+  position: relative;
+  padding: 35px 0 30px;
+  border-bottom: 1px solid rgba(118, 164, 56, 0.3);
+}
+
+.terms-back {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 35px;
+  padding: 10px 17px;
+  border: 1px solid rgba(118, 164, 56, 0.4);
+  border-radius: 8px;
+  color: #cee040;
+  background: rgba(55, 111, 47, 0.12);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.terms-back:hover {
+  color: white;
+  background: #376f2f;
+}
+
+.terms-eyebrow {
+  display: block;
+  margin-bottom: 13px;
+  color: #76a438;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.terms-header h1 {
+  max-width: 750px;
+  margin: 0;
+  color: #cee040;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.terms-subtitle {
+  max-width: 680px;
+  margin: 16px 0 22px;
+  color: #b4c1b6;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.terms-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 25px;
+  color: #91a397;
+  font-size: 11px;
+}
+
+/* DOCUMENTO */
+
+.terms-document {
+  margin-top: 30px;
+  padding: 42px 48px;
+  border: 1px solid rgba(118, 164, 56, 0.2);
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    rgba(16, 51, 33, 0.96),
+    rgba(7, 30, 19, 0.98)
+  );
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
+}
+
+.terms-document section {
+  margin-bottom: 35px;
+}
+
+.terms-document section:last-of-type {
+  margin-bottom: 20px;
+}
+
+.terms-document h2 {
+  margin: 0 0 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(118, 164, 56, 0.22);
+  color: #cee040;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.terms-document h3 {
+  margin: 0 0 7px;
+  color: #d6e5ca;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.terms-document p {
+  margin: 0 0 13px;
+  color: #c0ccc2;
+  font-size: 13px;
+  line-height: 1.9;
+  text-align: justify;
+}
+
+.terms-document ul {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 12px 0 16px;
+  padding-left: 23px;
+  color: #c0ccc2;
+}
+
+.terms-document li {
+  padding-left: 4px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.terms-document li::marker {
+  color: #cee040;
+}
+
+/* ROLES */
+
+.terms-role {
+  margin: 14px 0;
+  padding: 17px 19px;
+  border-left: 3px solid #76a438;
+  border-radius: 0 9px 9px 0;
+  background: rgba(3, 19, 12, 0.4);
+}
+
+.terms-role p {
+  margin: 0;
+}
+
+/* CONTACTO */
+
+.terms-contact {
+  padding: 22px;
+  border: 1px solid rgba(206, 224, 64, 0.22);
+  border-radius: 11px;
+  background: rgba(3, 19, 12, 0.38);
+}
+
+.terms-contact strong {
+  color: #e2eadd;
+}
+
+.terms-note {
+  margin-top: 18px !important;
+  padding: 13px 15px;
+  border-left: 3px solid #cee040;
+  background: rgba(206, 224, 64, 0.07);
+  color: #d6dfbd !important;
+  font-size: 12px !important;
+}
+
+/* PIE DEL DOCUMENTO */
+
+.terms-footer {
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(118, 164, 56, 0.25);
+  text-align: center;
+}
+
+.terms-footer p {
+  margin-bottom: 7px;
+  color: #87998b;
+  font-size: 11px;
+  text-align: center;
+}
+
+.terms-return {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 0 25px;
+  border: 1px solid #76a438;
+  border-radius: 8px;
+  color: #cee040;
+  background: rgba(55, 111, 47, 0.15);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.terms-return:hover {
+  color: white;
+  background: #376f2f;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .terms-page {
+    padding: 20px 13px 40px;
+  }
+
+  .terms-header {
+    padding-top: 20px;
+  }
+
+  .terms-back {
+    margin-bottom: 27px;
+  }
+
+  .terms-document {
+    margin-top: 20px;
+    padding: 27px 20px;
+  }
+
+  .terms-document h2 {
+    font-size: 15px;
+  }
+
+  .terms-document p,
+  .terms-document li {
+    font-size: 12px;
+    text-align: left;
+  }
+
+  .terms-contact {
+    padding: 17px;
+  }
+
+  .terms-meta {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

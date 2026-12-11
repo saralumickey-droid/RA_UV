@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../../css/conductor.css";
+import "../../css/conductor-modulos.css";
 import * as React from "react";
 
 export default function ValidarRecoleccion() {

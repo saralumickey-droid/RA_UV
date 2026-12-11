@@ -1,0 +1,866 @@
+
+/* ==========================================
+   RASTREO AMBIENTAL
+   MODULOS COMPLEMENTARIOS DEL CONDUCTOR
+========================================== */
+
+.conductor-modulo {
+  width: 100%;
+  min-width: 0;
+  color: #edf4e9;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ENCABEZADO */
+
+.conductor-modulo-header {
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.conductor-modulo-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #cee040;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.conductor-modulo-header h1 {
+  margin: 0 0 10px;
+  color: #f1f5f0;
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.conductor-modulo-header p {
+  max-width: 780px;
+  margin: 0;
+  color: #aab9ad;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* MENSAJES */
+
+.conductor-modulo-mensaje {
+  padding: 13px 16px;
+  border: 1px solid rgba(118, 164, 56, 0.3);
+  border-radius: 9px;
+  background: rgba(55, 111, 47, 0.13);
+  color: #cce78d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.conductor-modulo-error {
+  border-color: rgba(224, 116, 86, 0.4);
+  background: rgba(145, 55, 38, 0.13);
+  color: #f0a18c;
+}
+
+/* TARJETAS Y CONTENEDORES */
+
+.conductor-modulo-card {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid rgba(118, 164, 56, 0.2);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #111c14, #0b120d);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.conductor-modulo-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(118, 164, 56, 0.15);
+}
+
+.conductor-modulo-card-header h2 {
+  margin: 0;
+  color: #edf4e9;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.conductor-modulo-card-header p {
+  margin: 7px 0 0;
+  color: #9eae9d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* RESUMENES */
+
+.conductor-modulo-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.conductor-modulo-stat {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid rgba(118, 164, 56, 0.18);
+  border-radius: 11px;
+  background: linear-gradient(145deg, #142219, #0c150f);
+}
+
+.conductor-modulo-stat span {
+  display: block;
+  margin-bottom: 10px;
+  color: #aab9ad;
+  font-size: 11px;
+}
+
+.conductor-modulo-stat strong {
+  display: block;
+  color: #cee040;
+  font-size: 27px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* LISTADOS */
+
+.conductor-modulo-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.conductor-modulo-item {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid rgba(118, 164, 56, 0.18);
+  border-radius: 11px;
+  background: rgba(13, 24, 16, 0.85);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.conductor-modulo-item:hover {
+  border-color: rgba(206, 224, 64, 0.4);
+  transform: translateY(-2px);
+}
+
+.conductor-modulo-item h3 {
+  margin: 0 0 10px;
+  color: #edf4e9;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.conductor-modulo-item p {
+  margin: 7px 0;
+  color: #aab9ad;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* ETIQUETAS DE ESTADO */
+
+.conductor-modulo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border: 1px solid rgba(118, 164, 56, 0.3);
+  border-radius: 20px;
+  background: rgba(55, 111, 47, 0.15);
+  color: #cee040;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.conductor-modulo-badge.activa,
+.conductor-modulo-badge.completada,
+.conductor-modulo-badge.validada {
+  color: #b8dca3;
+}
+
+.conductor-modulo-badge.pendiente {
+  color: #cee040;
+}
+
+.conductor-modulo-badge.cancelada,
+.conductor-modulo-badge.rechazada,
+.conductor-modulo-badge.error {
+  border-color: rgba(224, 116, 86, 0.4);
+  background: rgba(145, 55, 38, 0.15);
+  color: #f0a18c;
+}
+
+/* FORMULARIOS */
+
+.conductor-modulo-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.conductor-modulo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.conductor-modulo-field-full {
+  grid-column: 1 / -1;
+}
+
+.conductor-modulo-field label {
+  color: #cbd5c8;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.conductor-modulo-field input,
+.conductor-modulo-field select,
+.conductor-modulo-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid rgba(118, 164, 56, 0.22);
+  border-radius: 8px;
+  outline: none;
+  background: #0a120c;
+  color: #edf4e9;
+  font-family: inherit;
+  font-size: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.conductor-modulo-field textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.conductor-modulo-field input::placeholder,
+.conductor-modulo-field textarea::placeholder {
+  color: #687568;
+}
+
+.conductor-modulo-field input:focus,
+.conductor-modulo-field select:focus,
+.conductor-modulo-field textarea:focus {
+  border-color: #cee040;
+  box-shadow: 0 0 0 3px rgba(206, 224, 64, 0.08);
+}
+
+.conductor-modulo-field input:disabled,
+.conductor-modulo-field select:disabled,
+.conductor-modulo-field textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* BOTONES */
+
+.conductor-modulo-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 18px;
+}
+
+.conductor-modulo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 10px 19px;
+  border: 1px solid #a9c82e;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #cee040, #9fbd2b);
+  color: #14200c;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.conductor-modulo-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.conductor-modulo-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.conductor-modulo-btn-secondary {
+  border-color: rgba(118, 164, 56, 0.35);
+  background: linear-gradient(135deg, #17351e, #244b27);
+  color: #e6f1df;
+}
+
+.conductor-modulo-btn-danger {
+  border-color: rgba(224, 116, 86, 0.4);
+  background: rgba(145, 55, 38, 0.17);
+  color: #f0a18c;
+}
+
+/* FILTROS */
+
+.conductor-modulo-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.conductor-modulo-filters input,
+.conductor-modulo-filters select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid rgba(118, 164, 56, 0.23);
+  border-radius: 8px;
+  outline: none;
+  background: #101a12;
+  color: #edf4e9;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.conductor-modulo-filters input:focus,
+.conductor-modulo-filters select:focus {
+  border-color: #cee040;
+  box-shadow: 0 0 0 3px rgba(206, 224, 64, 0.08);
+}
+
+/* TABLAS */
+
+.conductor-modulo-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid rgba(118, 164, 56, 0.14);
+  border-radius: 10px;
+}
+
+.conductor-modulo-table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.conductor-modulo-table thead {
+  background: #17241a;
+}
+
+.conductor-modulo-table th {
+  padding: 14px;
+  color: #b9caaf;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.conductor-modulo-table td {
+  padding: 14px;
+  border-top: 1px solid rgba(118, 164, 56, 0.11);
+  color: #d4ded1;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.conductor-modulo-table tbody tr:hover {
+  background: rgba(55, 111, 47, 0.09);
+}
+
+/* ESTADO VACIO */
+
+.conductor-modulo-empty {
+  grid-column: 1 / -1;
+  padding: 35px 20px;
+  border: 1px dashed rgba(118, 164, 56, 0.25);
+  border-radius: 10px;
+  color: #9eae9d;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* DETALLES DE RUTA */
+
+.conductor-ruta-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.conductor-ruta-info-item {
+  padding: 13px;
+  border: 1px solid rgba(118, 164, 56, 0.13);
+  border-radius: 8px;
+  background: rgba(5, 12, 7, 0.45);
+}
+
+.conductor-ruta-info-item span {
+  display: block;
+  margin-bottom: 6px;
+  color: #8fa18e;
+  font-size: 10px;
+}
+
+.conductor-ruta-info-item strong {
+  color: #e0ebdc;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* PUNTOS DE RECOLECCION */
+
+.conductor-ruta-puntos {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 18px;
+}
+
+.conductor-ruta-punto {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(118, 164, 56, 0.1);
+}
+
+.conductor-ruta-punto:last-child {
+  border-bottom: none;
+}
+
+.conductor-ruta-punto-numero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(206, 224, 64, 0.35);
+  border-radius: 50%;
+  background: rgba(55, 111, 47, 0.2);
+  color: #cee040;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.conductor-ruta-punto-info {
+  min-width: 0;
+}
+
+.conductor-ruta-punto-info strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #e7f0e3;
+  font-size: 12px;
+}
+
+.conductor-ruta-punto-info span {
+  color: #9eae9d;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* HISTORIAL */
+
+.conductor-historial-tipo {
+  display: inline-flex;
+  padding: 5px 9px;
+  border: 1px solid rgba(118, 164, 56, 0.25);
+  border-radius: 20px;
+  background: rgba(55, 111, 47, 0.14);
+  color: #cce78d;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .conductor-modulo-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .conductor-modulo-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .conductor-modulo {
+    gap: 18px;
+  }
+
+  .conductor-modulo-card {
+    padding: 17px;
+  }
+
+  .conductor-modulo-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .conductor-modulo-stat {
+    padding: 14px;
+  }
+
+  .conductor-modulo-stat strong {
+    font-size: 22px;
+  }
+
+  .conductor-modulo-form,
+  .conductor-modulo-filters,
+  .conductor-ruta-info {
+    grid-template-columns: 1fr;
+  }
+
+  .conductor-modulo-field-full {
+    grid-column: auto;
+  }
+
+  .conductor-modulo-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .conductor-modulo-btn {
+    width: 100%;
+  }
+
+  .conductor-modulo-card-header {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 390px) {
+  .conductor-modulo-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================
+   MODULOS 06 AL 09 - CONDUCTOR
+========================================== */
+
+/* ESTRUCTURA GENERAL */
+
+.conductor-page {
+  width: 100%;
+  min-width: 0;
+  color: #edf4e9;
+}
+
+.conductor-page > h1 {
+  margin: 0 0 28px;
+  color: #f1f5f0;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.conductor-page > h1::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 3px;
+  margin-top: 13px;
+  border-radius: 5px;
+  background: #cee040;
+}
+
+/* FORMULARIOS: RECOLECCION Y VALIDACION */
+
+.conductor-page .form-card {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 30px;
+  border: 1px solid rgba(118, 164, 56, 0.22);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #142219, #0b120d);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.conductor-page .form-card label {
+  margin-top: 8px;
+  color: #cbd5c8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.conductor-page .form-card input,
+.conductor-page .form-card select {
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid rgba(118, 164, 56, 0.25);
+  border-radius: 8px;
+  outline: none;
+  background: #09120c;
+  color: #edf4e9;
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.conductor-page .form-card input:focus,
+.conductor-page .form-card select:focus {
+  border-color: #cee040;
+  box-shadow: 0 0 0 3px rgba(206, 224, 64, 0.09);
+}
+
+.conductor-page .form-card input::placeholder {
+  color: #788578;
+}
+
+.conductor-page .form-card select option {
+  background: #101a12;
+  color: #edf4e9;
+}
+
+.conductor-page .form-card button {
+  width: fit-content;
+  min-width: 170px;
+  min-height: 45px;
+  margin-top: 13px;
+  padding: 11px 22px;
+  border: 1px solid #a9c82e;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #cee040, #9fbd2b);
+  color: #14200c;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.conductor-page .form-card button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+/* MENSAJES DE RESPUESTA */
+
+.conductor-page .mensaje {
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(118, 164, 56, 0.3);
+  border-radius: 8px;
+  background: rgba(55, 111, 47, 0.15);
+  color: #cce78d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* MODULO DE REPORTES */
+
+.conductor-page .reportes-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.conductor-page .reporte-card {
+  position: relative;
+  min-width: 0;
+  padding: 23px;
+  overflow: hidden;
+  border: 1px solid rgba(118, 164, 56, 0.2);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #142219, #0b120d);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.conductor-page .reporte-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: #76a438;
+}
+
+.conductor-page .reporte-card:hover {
+  border-color: rgba(206, 224, 64, 0.4);
+  transform: translateY(-3px);
+}
+
+.conductor-page .reporte-card h2 {
+  margin: 0 0 17px;
+  color: #edf4e9;
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.conductor-page .reporte-card p {
+  margin: 10px 0;
+  color: #aab9ad;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.conductor-page .reporte-card p strong {
+  color: #cee040;
+  font-weight: 700;
+}
+
+.conductor-page .reporte-card button {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 15px;
+  padding: 10px 15px;
+  border: 1px solid rgba(118, 164, 56, 0.35);
+  border-radius: 8px;
+  background: linear-gradient(135deg, #17351e, #244b27);
+  color: #e6f1df;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.conductor-page .reporte-card button:hover {
+  border-color: #cee040;
+  background: #28512b;
+  color: #cee040;
+}
+
+/* MODULO DE HORARIO LABORAL */
+
+.conductor-page .horario-card {
+  width: 100%;
+  max-width: 780px;
+  padding: 12px 24px;
+  border: 1px solid rgba(118, 164, 56, 0.22);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #142219, #0b120d);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+}
+
+.conductor-page .horario-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 19px 8px;
+  border-bottom: 1px solid rgba(118, 164, 56, 0.14);
+}
+
+.conductor-page .horario-row:last-child {
+  border-bottom: none;
+}
+
+.conductor-page .horario-row strong {
+  color: #e8f0e4;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.conductor-page .horario-row span {
+  padding: 8px 12px;
+  border: 1px solid rgba(118, 164, 56, 0.25);
+  border-radius: 7px;
+  background: rgba(55, 111, 47, 0.15);
+  color: #cee040;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .conductor-page .reportes-lista {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .conductor-page .form-card {
+    padding: 20px;
+  }
+
+  .conductor-page .form-card button {
+    width: 100%;
+  }
+
+  .conductor-page .horario-card {
+    padding: 8px 15px;
+  }
+
+  .conductor-page .horario-row {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 16px 5px;
+  }
+}
+
+
+/* ==========================================
+   MODULO 10 - REPORTAR FALLAS DEL VEHICULO
+========================================== */
+
+.conductor-page .form-card textarea {
+  width: 100%;
+  min-height: 135px;
+  padding: 13px 14px;
+  border: 1px solid rgba(118, 164, 56, 0.25);
+  border-radius: 8px;
+  outline: none;
+  resize: vertical;
+  background: #09120c;
+  color: #edf4e9;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.conductor-page .form-card textarea::placeholder {
+  color: #788578;
+}
+
+.conductor-page .form-card textarea:focus {
+  border-color: #cee040;
+  box-shadow: 0 0 0 3px rgba(206, 224, 64, 0.09);
+}
+
+.conductor-page .form-card textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

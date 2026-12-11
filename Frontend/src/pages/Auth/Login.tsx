@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import logo from "../../assets/ambiental2.png";
 import "../../css/index.css";
+import "../../css/auth.css";
 import { login } from "../../api/api";
 
 export default function Login() {
@@ -116,6 +117,10 @@ export default function Login() {
             {loading ? "INGRESANDO..." : "INICIAR SESIÓN"}
           </button>
         </form>
+        <div className="login-register-link">
+          <p>¿No tienes una cuenta?</p>
+          <Link to="/register">REGISTRARSE</Link>
+        </div>
       </div>
     </div>
   );

@@ -1,0 +1,467 @@
+
+/* =========================================================
+   RASTREO AMBIENTAL - LOGIN Y REGISTRO
+   Identidad visual: Eco Tech Luxury
+   ========================================================= */
+
+/* VARIABLES */
+
+:root {
+  --auth-bg: #061b12;
+  --auth-panel: #0b2418;
+  --auth-panel-light: #103321;
+  --auth-green: #376f2f;
+  --auth-green-light: #76a438;
+  --auth-lime: #cee040;
+  --auth-white: #f4f7f2;
+  --auth-muted: #aab9ad;
+  --auth-border: rgba(118, 164, 56, 0.25);
+  --auth-danger: #ef7777;
+  --auth-success: #a8d878;
+}
+
+/* FONDO GENERAL */
+
+.login-page,
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 45px 20px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(55, 111, 47, 0.22),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 85% 85%,
+      rgba(118, 164, 56, 0.12),
+      transparent 30%
+    ),
+    var(--auth-bg);
+  color: var(--auth-white);
+  font-family: "Manrope", sans-serif;
+}
+
+/* CONTENEDORES */
+
+.login-container,
+.auth-container {
+  width: 100%;
+  max-width: 470px;
+  padding: 42px;
+  border: 1px solid var(--auth-border);
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(16, 51, 33, 0.97),
+    rgba(7, 30, 19, 0.98)
+  );
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  box-sizing: border-box;
+}
+
+.register-container {
+  max-width: 760px;
+}
+
+/* LOGO Y ENCABEZADO */
+
+.logo-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logo-area img {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 15px rgba(206, 224, 64, 0.13));
+}
+
+.logo-area h1 {
+  margin: 0;
+  color: var(--auth-lime);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.logo-area p {
+  margin: 9px 0 0;
+  color: var(--auth-muted);
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+
+/* TÍTULOS */
+
+.login-container > h1 {
+  margin: 0 0 27px;
+  color: var(--auth-white);
+  font-size: 25px;
+  font-weight: 750;
+  text-align: center;
+}
+
+/* FORMULARIOS */
+
+.login-form,
+.auth-form {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.auth-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* CAMPOS DEL LOGIN */
+
+.login-form > div:not(.login-error) {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* ETIQUETAS */
+
+.login-form label {
+  color: #d5e0d4;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+/* INPUTS Y SELECTS */
+
+.login-form input,
+.auth-form input,
+.auth-form select,
+.login-form select {
+  width: 100%;
+  min-width: 0;
+  height: 49px;
+  padding: 0 15px;
+  border: 1px solid rgba(170, 185, 173, 0.2);
+  border-radius: 10px;
+  outline: none;
+  box-sizing: border-box;
+  background: rgba(3, 19, 12, 0.65);
+  color: var(--auth-white);
+  font-family: inherit;
+  font-size: 13px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.login-form input::placeholder,
+.auth-form input::placeholder {
+  color: #84958a;
+}
+
+.login-form input:focus,
+.auth-form input:focus,
+.auth-form select:focus,
+.login-form select:focus {
+  border-color: var(--auth-green-light);
+  background: rgba(3, 19, 12, 0.9);
+  box-shadow: 0 0 0 3px rgba(118, 164, 56, 0.12);
+}
+
+.auth-form select {
+  cursor: pointer;
+  grid-column: 1 / -1;
+}
+
+.auth-form select option {
+  background: var(--auth-panel);
+  color: var(--auth-white);
+}
+
+/* CAMPOS ADICIONALES */
+
+.extra-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  grid-column: 1 / -1;
+  padding: 17px;
+  border: 1px solid var(--auth-border);
+  border-radius: 13px;
+  background: rgba(3, 19, 12, 0.35);
+}
+
+/* BOTONES */
+
+.login-button,
+.auth-form > button {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid var(--auth-lime);
+  border-radius: 10px;
+  background: linear-gradient(
+    110deg,
+    var(--auth-green),
+    #527e2d
+  );
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.login-button {
+  margin-top: 5px;
+}
+
+.auth-form > button {
+  grid-column: 1 / -1;
+  margin-top: 3px;
+}
+
+.login-button:hover:not(:disabled),
+.auth-form > button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(
+    110deg,
+    #477d36,
+    #6b9638
+  );
+  box-shadow: 0 8px 24px rgba(118, 164, 56, 0.2);
+}
+
+.login-button:disabled,
+.auth-form > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* MENSAJES */
+
+.login-error,
+.error-message,
+.success-message {
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.login-error,
+.error-message {
+  border: 1px solid rgba(239, 119, 119, 0.3);
+  background: rgba(130, 35, 35, 0.16);
+  color: var(--auth-danger);
+}
+
+.success-message {
+  border: 1px solid rgba(168, 216, 120, 0.3);
+  background: rgba(80, 130, 50, 0.16);
+  color: var(--auth-success);
+}
+
+.login-error {
+  margin: 0;
+}
+
+/* ENLACE DE REGISTRO */
+
+.register-link {
+  grid-column: 1 / -1;
+  margin-top: 5px;
+  color: var(--auth-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.register-link a {
+  color: var(--auth-lime);
+  font-weight: 750;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.register-link a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .login-page,
+  .auth-page {
+    padding: 25px 14px;
+    align-items: flex-start;
+  }
+
+  .login-container,
+  .auth-container {
+    margin: auto 0;
+    padding: 30px 22px;
+    border-radius: 17px;
+  }
+
+  .register-container {
+    max-width: 470px;
+  }
+
+  .auth-form {
+    grid-template-columns: 1fr;
+  }
+
+  .extra-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-form select,
+  .auth-form > button,
+  .register-link {
+    grid-column: 1;
+  }
+
+  .logo-area img {
+    width: 75px;
+    height: 75px;
+  }
+
+  .logo-area h1 {
+    font-size: 18px;
+  }
+
+  .login-container > h1 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 380px) {
+  .login-container,
+  .auth-container {
+    padding: 25px 17px;
+  }
+
+  .logo-area h1 {
+    font-size: 16px;
+  }
+}
+
+/* ENLACE DE REGISTRO EN LOGIN */
+
+.login-register-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--auth-border);
+}
+
+.login-register-link p {
+  margin: 0;
+  color: var(--auth-muted);
+  font-size: 13px;
+}
+
+.login-register-link a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 45px;
+  box-sizing: border-box;
+  border: 1px solid var(--auth-green-light);
+  border-radius: 10px;
+  color: var(--auth-lime);
+  background: rgba(55, 111, 47, 0.12);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.login-register-link a:hover {
+  color: white;
+  background: var(--auth-green);
+  box-shadow: 0 5px 18px rgba(118, 164, 56, 0.2);
+}
+
+
+/* ACEPTACIÓN DE TÉRMINOS Y CONDICIONES */
+
+.terms-acceptance {
+  grid-column: 1 / -1;
+  padding: 15px;
+  border: 1px solid rgba(118, 164, 56, 0.25);
+  border-radius: 10px;
+  background: rgba(3, 19, 12, 0.4);
+}
+
+.terms-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  color: #c0ccc2;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.terms-checkbox input[type="checkbox"] {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  accent-color: #76a438;
+  cursor: pointer;
+}
+
+.terms-checkbox a {
+  color: #cee040;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.terms-checkbox a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* BOTÓN BLOQUEADO */
+
+.auth-form > button:disabled {
+  opacity: 0.4;
+  filter: grayscale(0.45);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}

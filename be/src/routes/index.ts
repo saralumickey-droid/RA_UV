@@ -35,6 +35,8 @@ import residuoRoutes from "./residuo.routes.js";
 import configuracionRoutes from "./configuracion.routes.js";
 import { getCitizenSummary } from "../controllers/citizen.controller.js";
 import historialConductorRoutes from "./historial-conductor.routes.js";
+import asignacionCamionRoutes from "./asignacion-camion.routes.js";
+import asignacionRutaRoutes from "./asignacion-ruta.routes.js";
 
 const router = Router();
 
@@ -54,7 +56,9 @@ router.use("/residuos", residuoRoutes);
 router.use("/zonas", zonaRoutes);
 router.use("/conductores", conductorRoutes);
 router.use("/configuracion", configuracionRoutes);
+router.use("/asignacion-camiones", asignacionCamionRoutes);
 router.use("/notificaciones", notificacionRoutes);
+router.use("/asignacion-rutas", asignacionRutaRoutes);
 router.get("/ciudadano/resumen", authenticateToken, authorizeRoles("ciudadano"), getCitizenSummary);
 
 // Estado del servidor y PostgreSQL
