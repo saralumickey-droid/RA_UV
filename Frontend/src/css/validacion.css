@@ -1,0 +1,388 @@
+
+/* =========================================
+   RASTREO AMBIENTAL - MODULO VALIDACION
+========================================= */
+.ra-validacion.ra-panel-content {
+  display: flex !important;
+  flex-direction: column;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  min-height: 100%;
+  margin: 0 !important;
+  padding: 28px 30px !important;
+  align-self: stretch;
+  justify-self: stretch;
+  position: relative;
+  left: 0;
+  right: auto;
+  box-sizing: border-box;
+  gap: 25px;
+  color: #f4f7f4;
+  background: transparent;
+  font-family: "Manrope", sans-serif;
+}
+
+.ra-validacion * {
+  box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+
+.ra-validacion .ra-page-header {
+  width: 100%;
+  display: flex !important;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.ra-validacion .ra-eyebrow {
+  display: block;
+  color: #cee040;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.ra-validacion .ra-page-header h1 {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+
+.ra-validacion .ra-page-header p {
+  color: #aab8ae;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* BOTONES */
+
+.ra-validacion button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ra-validacion .ra-btn {
+  min-height: 42px;
+  padding: 11px 19px !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ra-validacion .ra-btn-primary {
+  background: #cee040 !important;
+  color: #07150d !important;
+  border: 1px solid #cee040 !important;
+}
+
+.ra-validacion .ra-btn-primary:hover {
+  background: #e0ef70 !important;
+  border-color: #e0ef70 !important;
+  transform: translateY(-2px);
+}
+
+.ra-validacion .ra-btn-secondary {
+  background: #0b2115 !important;
+  color: #dce8de !important;
+  border: 1px solid #376f2f !important;
+}
+
+.ra-validacion .ra-btn-secondary:hover {
+  background: #173b24 !important;
+  color: #cee040 !important;
+  border-color: #76a438 !important;
+}
+
+.ra-validacion button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* TARJETAS DE RESUMEN */
+
+.ra-validacion .ra-validacion-resumen {
+  width: 100%;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ra-validacion .ra-validacion-resumen article {
+  min-height: 125px;
+  padding: 25px;
+  background: linear-gradient(135deg, #06291a, #03180f);
+  border: 1px solid #376f2f;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+  transition: 0.25s ease;
+}
+
+.ra-validacion .ra-validacion-resumen article:hover {
+  border-color: #cee040;
+  transform: translateY(-3px);
+}
+
+.ra-validacion .ra-validacion-resumen article span {
+  color: #b9c9bd;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ra-validacion .ra-validacion-resumen article strong {
+  color: #cee040;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* SECCIONES */
+
+.ra-validacion .ra-validacion-seccion,
+.ra-validacion .ra-validacion-formulario {
+  width: 100%;
+  min-width: 0;
+  padding: 26px;
+  background: linear-gradient(145deg, #081a11, #04120c);
+  border: 1px solid #234b31;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.ra-validacion .ra-validacion-seccion h2,
+.ra-validacion .ra-validacion-formulario h2 {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 20px;
+}
+
+.ra-validacion .ra-validacion-seccion > p {
+  color: #aab8ae;
+  font-size: 14px;
+  margin: 0;
+  padding: 12px 0;
+  line-height: 1.6;
+}
+
+/* TABLAS */
+
+.ra-validacion .ra-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #234b31;
+  border-radius: 10px;
+}
+
+.ra-validacion .ra-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  background: #04140d;
+}
+
+.ra-validacion .ra-table thead {
+  background: #0b2b1b;
+}
+
+.ra-validacion .ra-table th {
+  padding: 17px 15px;
+  color: #e3eee5;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid #376f2f;
+}
+
+.ra-validacion .ra-table td {
+  padding: 16px 15px;
+  color: #bdcbbf;
+  font-size: 13px;
+  border-bottom: 1px solid #183323;
+  vertical-align: middle;
+}
+
+.ra-validacion .ra-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.ra-validacion .ra-table tbody tr:hover {
+  background: #0b2417;
+}
+
+.ra-validacion .ra-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ESTADOS */
+
+.ra-validacion .ra-validacion-estado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.ra-validacion .ra-validacion-estado.validada {
+  color: #cee040;
+  background: #183b21;
+  border: 1px solid #376f2f;
+}
+
+.ra-validacion .ra-validacion-estado.rechazada {
+  color: #ff9999;
+  background: #351919;
+  border: 1px solid #853b3b;
+}
+
+/* ACCIONES DE TABLA */
+
+.ra-validacion .ra-validacion-acciones {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ra-validacion .ra-table .ra-btn {
+  min-height: 34px;
+  padding: 8px 12px !important;
+  font-size: 11px;
+}
+
+/* FORMULARIO */
+
+.ra-validacion .ra-validacion-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border-color: #76a438;
+}
+
+.ra-validacion .ra-validacion-formulario p {
+  color: #aab8ae;
+  font-size: 13px;
+  margin: 0;
+}
+
+.ra-validacion .ra-validacion-formulario label {
+  color: #dce8de;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ra-validacion .ra-validacion-formulario textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px;
+  color: #ffffff;
+  background: #04140d;
+  border: 1px solid #376f2f;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.ra-validacion .ra-validacion-formulario textarea::placeholder {
+  color: #718276;
+}
+
+.ra-validacion .ra-validacion-formulario textarea:focus {
+  outline: none;
+  border-color: #cee040;
+  box-shadow: 0 0 0 3px rgba(206, 224, 64, 0.1);
+}
+
+/* MENSAJES */
+
+.ra-validacion .ra-validacion-mensaje {
+  padding: 14px 17px;
+  color: #cee040;
+  background: #17351e;
+  border: 1px solid #376f2f;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.ra-validacion .ra-validacion-error {
+  padding: 14px 17px;
+  color: #ffaaaa;
+  background: #351919;
+  border: 1px solid #853b3b;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .ra-validacion {
+    padding: 25px 20px !important;
+  }
+
+  .ra-validacion .ra-validacion-resumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .ra-validacion {
+    padding: 20px 14px !important;
+    gap: 18px;
+  }
+
+  .ra-validacion .ra-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ra-validacion .ra-page-header h1 {
+    font-size: 25px;
+  }
+
+  .ra-validacion .ra-page-header > button {
+    width: 100%;
+  }
+
+  .ra-validacion .ra-validacion-resumen {
+    grid-template-columns: 1fr;
+  }
+
+  .ra-validacion .ra-validacion-seccion,
+  .ra-validacion .ra-validacion-formulario {
+    padding: 17px;
+  }
+
+  .ra-validacion .ra-validacion-acciones {
+    width: 100%;
+  }
+
+  .ra-validacion .ra-validacion-acciones .ra-btn {
+    flex: 1;
+  }
+}

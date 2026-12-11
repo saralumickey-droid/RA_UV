@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { authenticateToken } from "../middlewares/auth.middleware.js";
+import { authorizeRoles } from "../middlewares/role.middleware.js";
+import { createNovedad, deleteNovedad, getNovedades, updateNovedad } from "../controllers/novedad.controller.js";
+const router = Router();
+router.use(authenticateToken);
+router.get("/", getNovedades);
+router.post("/", authorizeRoles("administrador", "conductor"), createNovedad);
+router.put("/:id", authorizeRoles("administrador"), updateNovedad);
+router.delete("/:id", authorizeRoles("administrador"), deleteNovedad);
+export default router;

@@ -1,0 +1,81 @@
+-- RASTREO AMBIENTAL - REFERENCIA DEL ESQUEMA 002 VERIFICADO EN NEON
+--
+-- IMPORTANTE:
+-- Este archivo documenta el esquema que YA existe en la base de datos Neon
+-- revisada el 2026-12-04. No es una migración para volver a ejecutar.
+-- Las cinco tablas, sus restricciones, índices y las dos vistas ya fueron
+-- verificadas directamente en Neon. No ejecutar este archivo como script.
+--
+-- La definición histórica que venía en el ZIP usaba columnas y relaciones
+-- diferentes. Se conserva como archivo histórico:
+-- 002_modulos_funcionario_legacy_NO_EJECUTAR.sql
+--
+-- Tablas verificadas:
+--
+-- 1) public.funcionario_ruta
+--    id_funcionario_ruta INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+--    id_funcionario INTEGER NOT NULL REFERENCES funcionario(id_funcionario)
+--    id_ruta INTEGER NOT NULL REFERENCES ruta(id_ruta)
+--    id_administrador INTEGER NOT NULL REFERENCES administrador(id_administrador)
+--    fecha_inicio TIMESTAMP NOT NULL
+--    fecha_fin TIMESTAMP NULL
+--    estado VARCHAR NOT NULL; CHECK: activa, finalizada, cancelada
+--    CHECK de fechas: fecha_fin IS NULL OR fecha_fin >= fecha_inicio
+--
+-- 2) public.ruta_camion
+--    id_ruta_camion INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+--    id_ruta INTEGER NOT NULL REFERENCES ruta(id_ruta)
+--    id_camion INTEGER NOT NULL REFERENCES camion(id_camion)
+--    id_administrador INTEGER NOT NULL REFERENCES administrador(id_administrador)
+--    fecha_inicio TIMESTAMP NOT NULL
+--    fecha_fin TIMESTAMP NULL
+--    estado VARCHAR NOT NULL; CHECK: activa, finalizada, cancelada
+--    CHECK de fechas: fecha_fin IS NULL OR fecha_fin >= fecha_inicio
+--
+-- 3) public.registro_carga_residuo
+--    id_registro_carga INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+--    id_camion INTEGER NOT NULL REFERENCES camion(id_camion)
+--    id_ruta INTEGER NULL REFERENCES ruta(id_ruta)
+--    id_usuario_registra INTEGER NOT NULL REFERENCES usuario(id_usuario)
+--    tipo_residuo VARCHAR NOT NULL; CHECK: reciclable, no_reciclable
+--    tipo_movimiento VARCHAR NOT NULL; CHECK: recoleccion, descarga
+--    cantidad_kg NUMERIC(12,2) NOT NULL CHECK (cantidad_kg > 0)
+--    observaciones TEXT NULL
+--    fecha_registro TIMESTAMP NOT NULL
+--
+-- 4) public.actividad_funcionario
+--    id_actividad INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+--    id_funcionario INTEGER NOT NULL REFERENCES funcionario(id_funcionario)
+--    id_ruta INTEGER NULL REFERENCES ruta(id_ruta)
+--    id_camion INTEGER NULL REFERENCES camion(id_camion)
+--    tipo_actividad VARCHAR NOT NULL
+--    descripcion TEXT NOT NULL
+--    fecha_actividad TIMESTAMP NOT NULL
+--
+-- 5) public.reporte_prioridad
+--    id_reporte_prioridad INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+--    id_reporte INTEGER NOT NULL REFERENCES reporte(id_reporte)
+--    id_administrador INTEGER NOT NULL REFERENCES administrador(id_administrador)
+--    prioridad VARCHAR NOT NULL; CHECK: baja, media, alta, urgente
+--    observacion TEXT NULL
+--    fecha_cambio TIMESTAMP NOT NULL
+--
+-- Índices verificados en Neon:
+-- actividad_funcionario: actividad_funcionario_pkey, idx_af_funcionario_fecha
+-- funcionario_ruta: funcionario_ruta_pkey, idx_fr_funcionario, idx_fr_ruta
+-- registro_carga_residuo: registro_carga_residuo_pkey,
+--   idx_rcr_camion_fecha, idx_rcr_ruta
+-- reporte_prioridad: reporte_prioridad_pkey, idx_rp_reporte_fecha
+-- ruta_camion: ruta_camion_pkey, idx_rc_camion, idx_rc_ruta
+--
+-- Vistas verificadas:
+-- public.vw_carga_actual_camion
+--   id_camion, placa, capacidad_kg, reciclable_kg, no_reciclable_kg,
+--   carga_actual_kg, capacidad_disponible_kg
+-- public.vw_reporte_prioridad_actual
+--
+-- Comprobaciones realizadas el 2026-12-04:
+-- 5 tablas, 14 claves foráneas, 32 restricciones CHECK reportadas,
+-- 5 claves primarias, 13 índices y 2 vistas.
+--
+-- Para consultar el estado de las tablas, usar LEEME_002.md.
